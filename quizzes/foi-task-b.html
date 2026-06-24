@@ -4,53 +4,158 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FOI Quiz — Task B: The Learning Process | Clear Cut CFI</title>
-  <meta name="description" content="Free FOI practice quiz for Task B of the CFI ACS — coming online shortly.">
-  <meta name="robots" content="noindex, follow">
+  <meta name="description" content="Free FOI practice quiz for CFI ACS Task B — laws of learning, levels of learning, domains of learning, skill acquisition, memory, and transfer. Randomized questions with instant explanations.">
   <link rel="canonical" href="https://clearcutcfi.com/quizzes/foi-task-b.html">
   <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+  <link rel="icon" type="image/png" sizes="512x512" href="/images/favicon-512.png">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/quiz.css">
 </head>
 <body>
-<!-- PLACEHOLDER PAGE: replace this file with your real quiz HTML (keep the filename foi-task-b.html). -->
 <header class="site-header">
   <div class="container nav">
     <a class="brand" href="/">
       <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="1.5" y="1.5" width="29" height="29" rx="5" fill="#1B2530"/><path d="M8 16.5 L14 22.5 L24.5 9.5" fill="none" stroke="#9FB6C9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
       Clear Cut <span class="accent">CFI</span>
     </a>
-    <ul class="nav-links" style="display:flex">
-      <li><a href="/resources/">All quizzes</a></li>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">MENU</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="/courses/">Courses</a></li>
+      <li><a href="/resources/">Free Resources</a></li>
+      <li><a href="/blog/">Blog</a></li>
+      <li><a href="/about/">About</a></li>
+      <li><a class="btn btn-primary btn-sm" href="/#join">Join the founders list</a></li>
     </ul>
   </div>
 </header>
+
 <main>
-  <section class="hero">
-    <div class="container" style="max-width:680px">
+  <div class="quiz-wrap">
+    <div class="quiz-intro" id="quiz-intro">
       <p class="eyebrow">FOI · ACS Area I · Task B</p>
       <h1>The Learning Process</h1>
-      <div class="check-card" style="margin:1.5rem 0">
-        <div class="check-card-head"><span class="t">Quiz Status</span><span class="r">TASK B</span></div>
-        <ul>
-          <li class="ck done"><span class="box"></span><span>Question bank written</span><span class="dots"></span><span class="status">DONE</span></li>
-          <li class="ck pending"><span class="box"></span><span>Quiz coming online</span><span class="dots"></span><span class="status">SOON</span></li>
-        </ul>
+      <p class="lead">Laws of learning, the levels and domains of learning, how skills are acquired, memory and forgetting, and the transfer of learning — the cognitive backbone of everything you'll teach.</p>
+      <div class="quiz-meta">
+        <span><b>10</b> questions / attempt</span>
+        <span>Pulled from a <b>larger bank</b></span>
+        <span>Instant <b>explanations</b></span>
+        <span><b>Unlimited</b> retakes</span>
       </div>
-      <p class="muted">Laws of learning, levels of learning, domains, memory, and transfer. This quiz is being moved onto the new site right now. Join the founders list and we'll let you know the moment it's live — plus you'll lock in 75% off every course at launch.</p>
-      <p><a class="btn btn-primary" href="/#join">Join the founders list</a> &nbsp; <a class="btn btn-ghost" href="/resources/">Back to free resources</a></p>
+      <button class="btn btn-primary" id="quiz-start">Start the quiz →</button>
+      <p class="small muted mt-2">Based on the FAA Aviation Instructor's Handbook (FAA-H-8083-9). A study tool, not an official FAA test.</p>
     </div>
-  </section>
+    <div id="quiz" aria-live="polite"></div>
+  </div>
 </main>
+
 <footer class="site-footer">
   <div class="container">
     <div class="footer-bottom" style="border-top:0;margin-top:0;padding-top:0">
       <span>© <span class="js-year">2026</span> Clear Cut CFI. All rights reserved.</span>
-      <span><a href="/">Home</a> · <a href="/resources/">Free Resources</a></span>
+      <span><a href="/">Home</a> · <a href="/resources/">All FOI quizzes</a> · <a href="/privacy/">Privacy</a></span>
     </div>
   </div>
 </footer>
+
+<script>
+window.CCFI_QUIZ = {
+  task: "B",
+  title: "The Learning Process",
+  area: "FOI · ACS Area I · Task B",
+  serve: 10,
+  questions: [
+    {
+      q: "The principle that things learned first create a strong, hard-to-erase impression — so it is best to teach something correctly the first time — describes which law of learning?",
+      choices: ["Primacy", "Recency", "Exercise"],
+      answer: 0,
+      ref: "Aviation Instructor's Handbook, Ch. 2 — The Learning Process",
+      explain: "The Law of Primacy states that what is learned first is learned best and is most resistant to change. Unteaching an incorrect habit is far harder than teaching it right the first time, so instructors should present new material correctly from the start."
+    },
+    {
+      q: "Listed from lowest to highest, the four levels of learning are:",
+      choices: ["Rote, understanding, application, correlation", "Understanding, rote, application, correlation", "Rote, application, understanding, correlation"],
+      answer: 0,
+      ref: "Aviation Instructor's Handbook, Ch. 2 — The Learning Process",
+      explain: "The levels of learning, lowest to highest, are Rote (memorize), Understanding (comprehend), Application (use the knowledge), and Correlation (associate it with other material and apply it to new situations). Correlation is the goal for a competent pilot and instructor."
+    },
+    {
+      q: "A student remembers a procedure better because it was first practiced during an exciting, vivid flight in challenging conditions. This illustrates which law of learning?",
+      choices: ["Intensity", "Readiness", "Effect"],
+      answer: 0,
+      ref: "Aviation Instructor's Handbook, Ch. 2 — The Learning Process",
+      explain: "The Law of Intensity holds that vivid, dramatic, or exciting experiences teach more than routine or boring ones. Realistic, immersive training drives the lesson home more effectively than abstract description."
+    },
+    {
+      q: "Learning to perform a steep turn or a landing flare primarily involves which domain of learning?",
+      choices: ["Psychomotor (physical skills)", "Affective (attitudes and values)", "Cognitive (knowledge)"],
+      answer: 0,
+      ref: "Aviation Instructor's Handbook, Ch. 2 — The Learning Process",
+      explain: "The psychomotor domain covers physical, coordinated skills — the 'doing' of flying. The cognitive domain covers knowledge, and the affective domain covers attitudes, beliefs, and values such as professionalism and a safety mindset."
+    },
+    {
+      q: "The Law of Effect states that learning is strengthened when it is accompanied by:",
+      choices: ["A pleasant or satisfying feeling", "Frequent repetition regardless of outcome", "A sense of urgency and time pressure"],
+      answer: 0,
+      ref: "Aviation Instructor's Handbook, Ch. 2 — The Learning Process",
+      explain: "The Law of Effect says learning is strengthened when accompanied by a pleasant, satisfying feeling and weakened when associated with unpleasant feelings. Experiences that produce frustration, embarrassment, or fear can impair learning, so instructors should build in success."
+    },
+    {
+      q: "Before a student can learn effectively, they must be ready — motivated and free of distractions or blocks. This is the Law of:",
+      choices: ["Readiness", "Exercise", "Primacy"],
+      answer: 0,
+      ref: "Aviation Instructor's Handbook, Ch. 2 — The Learning Process",
+      explain: "The Law of Readiness states that students learn best when they are physically, mentally, and emotionally ready. A student worried about something else, or who sees no reason to learn the material, will not learn effectively no matter how well it is presented."
+    },
+    {
+      q: "The Law of Exercise is best summarized by which statement?",
+      choices: ["Connections are strengthened with meaningful practice and repetition, and weakened without use", "The most recently learned material is always the best retained", "Learning must be enjoyable to occur at all"],
+      answer: 0,
+      ref: "Aviation Instructor's Handbook, Ch. 2 — The Learning Process",
+      explain: "The Law of Exercise holds that things most often and meaningfully repeated are best remembered. Practice strengthens learning; lack of use weakens it. The repetition must be purposeful — mindless drill has limited value."
+    },
+    {
+      q: "The three stages a learner passes through while acquiring a physical skill, in order, are:",
+      choices: ["Cognitive, associative, and automatic response", "Rote, understanding, correlation", "Perception, insight, application"],
+      answer: 0,
+      ref: "Aviation Instructor's Handbook, Ch. 2 — The Learning Process",
+      explain: "Skill acquisition moves through the cognitive stage (learning the steps, lots of thinking and errors), the associative stage (smoothing it out, fewer errors, beginning to feel it), and the automatic response stage (the skill becomes nearly automatic, freeing attention for other tasks)."
+    },
+    {
+      q: "A student who has mastered coordinated rudder use in slow flight and applies it smoothly during their first crosswind landing is benefiting from:",
+      choices: ["Positive transfer of learning", "Negative transfer of learning", "The Law of Recency"],
+      answer: 0,
+      ref: "Aviation Instructor's Handbook, Ch. 2 — The Learning Process",
+      explain: "Positive transfer occurs when previously learned material helps the learning of new material or a new skill. Negative transfer is the opposite — when prior learning interferes with new learning. Instructors sequence lessons to maximize positive transfer."
+    },
+    {
+      q: "In the human memory model, the limited-capacity stage where information is consciously held and worked with for a short time is called:",
+      choices: ["Short-term (working) memory", "Sensory memory (sensory register)", "Long-term memory"],
+      answer: 0,
+      ref: "Aviation Instructor's Handbook, Ch. 2 — The Learning Process",
+      explain: "Sensory memory briefly screens incoming stimuli; short-term (working) memory holds a small amount of information in conscious use for roughly 30 seconds unless rehearsed; long-term memory stores information more permanently. Instructors aid retention by helping students move material into long-term memory through meaning and practice."
+    },
+    {
+      q: "Which statement best reflects a key characteristic of learning described in the Aviation Instructor's Handbook?",
+      choices: ["Learning is purposeful and results from the learner's own experience", "Learning is passive and happens automatically when material is presented", "Learning is identical for every student regardless of background"],
+      answer: 0,
+      ref: "Aviation Instructor's Handbook, Ch. 2 — The Learning Process",
+      explain: "Learning is described as purposeful, a result of experience, multifaceted, and an active process. Because it grows out of the learner's own experiences and goals, instructors must connect new material to each student's existing knowledge and motivation."
+    },
+    {
+      q: "The shift from knowing many separate facts to suddenly grasping how they fit together into a meaningful whole is referred to as:",
+      choices: ["Insight", "Rote learning", "Disuse"],
+      answer: 0,
+      ref: "Aviation Instructor's Handbook, Ch. 2 — The Learning Process",
+      explain: "Learning begins with perceptions, which the student groups into meaningful wholes called insights. Insight is the grouping of perceptions into a unified pattern. The instructor's job is to help students develop insights by relating perceptions to the student's goals and experience."
+    }
+  ]
+};
+</script>
+<script src="/js/quiz.js"></script>
 <script src="/js/main.js"></script>
 </body>
 </html>

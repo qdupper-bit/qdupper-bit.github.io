@@ -26,8 +26,7 @@ Static site for **clearcutcfi.com**, built for GitHub Pages. Muted blue/grey des
 
 1. **Email form (2 min).** Create a free form at https://formspree.io, copy your endpoint, and paste it into the **one line** at the top of `js/main.js` (`FORM_ENDPOINT`). Every signup form on the site uses it. Submissions include a `source` field telling you which page converted.
    - When you're ready for a real email platform (Kit, Mailchimp, etc.), you can point the forms there instead — but Formspree is plenty for collecting the founders list.
-2. **Your six quiz files.** Drop your existing FOI quiz HTML files into `/quizzes/`, overwriting the placeholders, with these exact names:
-   `foi-task-a.html`, `foi-task-b.html`, `foi-task-c.html`, `foi-task-d.html`, `foi-task-e.html`, `foi-task-f.html`
+2. **Your six FOI quizzes — already built and interactive.** `/quizzes/foi-task-[a-f].html` are now live, working quizzes: each draws 10 randomized questions from a 12-question bank, shuffles the answer choices, gives instant feedback with an explanation and an FAA reference, scores the attempt, and offers a full review plus a re-shuffle/retake. The engine is `js/quiz.js` (+ `css/quiz.css`); the question bank for each task lives in the `window.CCFI_QUIZ` block at the bottom of that task's HTML file. To add, edit, or correct questions, just edit that block — the format is documented at the top of `js/quiz.js`. Want to swap in your own quiz HTML instead? Replace the file, keeping the same filename.
 3. **About page bio.** Fill in the `[BRACKETED]` placeholders in `/about/index.html` (name, ratings, hours, short story). Search for `TODO`.
 4. **Contact email.** Replace `hello@clearcutcfi.com` in `/contact/index.html` with your real address (and set that mailbox up). Also skim `/privacy/index.html` so it matches your actual tools.
 
