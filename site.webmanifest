@@ -1,0 +1,15 @@
+{
+  "name": "Clear Cut CFI",
+  "short_name": "Clear Cut CFI",
+  "description": "Online CFI checkride preparation: courses, free FOI practice quizzes, and study guides built around the FAA Flight Instructor ACS.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F7F9FB",
+  "theme_color": "#1B2530",
+  "icons": [
+    { "src": "/images/favicon.svg", "type": "image/svg+xml", "sizes": "any", "purpose": "any" },
+    { "src": "/images/favicon-512.png", "type": "image/png", "sizes": "512x512", "purpose": "any maskable" },
+    { "src": "/images/apple-touch-icon.png", "type": "image/png", "sizes": "180x180", "purpose": "any" }
+  ]
+}
