@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1B2530">
+  <title>Cessna 172S 3D Model: Interactive Skyhawk Viewer | Clear Cut CFI</title>
+  <meta name="description" content="An interactive 3D model of the Cessna 172S Skyhawk SP, built to scale from the published airframe dimensions. Rotate it, extend the flaps, and check the numbers.">
+  <link rel="canonical" href="https://clearcutcfi.com/resources/cessna-172s/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Clear Cut CFI">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Cessna 172S 3D Model | Clear Cut CFI">
+  <meta property="og:description" content="An interactive, to-scale 3D model of the Cessna 172S Skyhawk SP.">
+  <meta property="og:url" content="https://clearcutcfi.com/resources/cessna-172s/">
+  <meta property="og:image" content="https://clearcutcfi.com/images/og-image.png">
+  <meta property="og:image:alt" content="Clear Cut CFI: CFI checkride preparation">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+  <link rel="icon" type="image/png" sizes="512x512" href="/images/favicon-512.png">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/css/style.css">
+
+  <style>
+    .viewer { position: relative; height: min(68vh, 640px); min-height: 360px; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: #8fb3d1; }
+    .viewer canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+    .viewer canvas:active { cursor: grabbing; }
+    .viewer .hint { position: absolute; left: 0.9rem; bottom: 0.7rem; margin: 0; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.04em; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,0.55); pointer-events: none; }
+    .viewer .fallback { position: absolute; inset: 0; display: grid; place-items: center; padding: 2rem; text-align: center; color: var(--ink); background: var(--mist); }
+    .viewer-controls { display: flex; flex-wrap: wrap; gap: 1rem 2rem; margin-top: 1rem; align-items: center; }
+    .ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+    .ctl .label { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--slate); margin-right: 0.3rem; }
+    .ctl button { font: inherit; font-size: 0.88rem; padding: 0.4rem 0.75rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); color: var(--ink); cursor: pointer; }
+    .ctl button:hover { border-color: var(--blue); }
+    .ctl button[aria-pressed="true"] { background: var(--blue-deep); border-color: var(--blue-deep); color: var(--white); }
+    .spec-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+    .spec-table th, .spec-table td { text-align: left; padding: 0.55rem 0.4rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .spec-table th { font-weight: 500; color: var(--slate); width: 46%; }
+    .spec-table td { font-family: var(--mono); font-size: 0.88rem; }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://clearcutcfi.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Free Resources", "item": "https://clearcutcfi.com/resources/" },
+          { "@type": "ListItem", "position": 3, "name": "Cessna 172S 3D Model", "item": "https://clearcutcfi.com/resources/cessna-172s/" }
+    ]
+  }
+  </script>
+  <script type="importmap">
+  { "imports": { "three": "/js/vendor/three.module.min.js" } }
+  </script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="/">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="1.5" y="1.5" width="29" height="29" rx="5" fill="#1B2530"/><path d="M8 16.5 L14 22.5 L24.5 9.5" fill="none" stroke="#9FB6C9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Clear Cut <span class="accent">CFI</span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">MENU</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="/courses/">Courses</a></li>
+      <li><a href="/resources/" aria-current="page">Free Resources</a></li>
+      <li><a href="/blog/">Blog</a></li>
+      <li><a href="/about/">About</a></li>
+      <li><a class="btn btn-primary btn-sm" href="/#join">Join the founders list</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero" style="padding-bottom:2rem">
+    <div class="container">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">HOME</a> / <a href="/resources/">FREE RESOURCES</a> / CESSNA 172S</nav>
+      <p class="eyebrow">Interactive 3D Model</p>
+      <h1 style="max-width:20ch">Cessna 172S Skyhawk SP</h1>
+      <p class="lead" style="max-width:42rem;color:var(--slate)">A to-scale model of the trainer most CFI candidates fly. Drag to walk around it, extend the flaps, and compare what you see with the numbers below.</p>
+    </div>
+  </section>
+
+  <section class="section section--tight" style="padding-top:0">
+    <div class="container">
+      <div class="viewer" id="viewer" role="img" aria-label="Interactive 3D model of a Cessna 172S">
+        <p class="hint">Drag to rotate · scroll or pinch to zoom · right-drag to pan</p>
+      </div>
+      <div class="viewer-controls">
+        <div class="ctl" id="ctl-view">
+          <span class="label">View</span>
+          <button type="button" data-view="quarter" aria-pressed="true">Three-quarter</button>
+          <button type="button" data-view="front" aria-pressed="false">Front</button>
+          <button type="button" data-view="side" aria-pressed="false">Side</button>
+          <button type="button" data-view="top" aria-pressed="false">Top</button>
+          <button type="button" data-view="rear" aria-pressed="false">Rear</button>
+        </div>
+        <div class="ctl" id="ctl-flaps">
+          <span class="label">Flaps</span>
+          <button type="button" data-flaps="0" aria-pressed="true">Up</button>
+          <button type="button" data-flaps="10" aria-pressed="false">10°</button>
+          <button type="button" data-flaps="20" aria-pressed="false">20°</button>
+          <button type="button" data-flaps="30" aria-pressed="false">30°</button>
+        </div>
+        <div class="ctl">
+          <span class="label">Extras</span>
+          <button type="button" id="btn-prop" aria-pressed="false">Run engine</button>
+          <button type="button" id="btn-spin" aria-pressed="false">Auto-rotate</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--mist">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">By the Numbers</p>
+        <h2>What the model is built from</h2>
+        <p>The geometry is generated in code at 1:1 scale from the dimensions Cessna publishes for the 172S. Always confirm figures against the POH for the airplane you fly.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Airframe</h3>
+          <table class="spec-table">
+            <tr><th scope="row">Wingspan</th><td>36 ft 1 in (11.00 m)</td></tr>
+            <tr><th scope="row">Length</th><td>27 ft 2 in (8.28 m)</td></tr>
+            <tr><th scope="row">Height</th><td>8 ft 11 in (2.72 m)</td></tr>
+            <tr><th scope="row">Wing area</th><td>174 sq ft</td></tr>
+            <tr><th scope="row">Tailplane span</th><td>11 ft 4 in (3.45 m)</td></tr>
+            <tr><th scope="row">Wheel track</th><td>8 ft 4.5 in (2.55 m)</td></tr>
+            <tr><th scope="row">Wheelbase</th><td>65 in (1.65 m)</td></tr>
+          </table>
+        </div>
+        <div class="card">
+          <h3>Wing and powerplant</h3>
+          <table class="spec-table">
+            <tr><th scope="row">Airfoil</th><td>NACA 2412</td></tr>
+            <tr><th scope="row">Chord</th><td>64 in root, 44.5 in tip</td></tr>
+            <tr><th scope="row">Dihedral</th><td>1° 44'</td></tr>
+            <tr><th scope="row">Incidence</th><td>+1.5° root, -1.5° tip</td></tr>
+            <tr><th scope="row">Flaps</th><td>Single-slot, 0° to 30°</td></tr>
+            <tr><th scope="row">Engine</th><td>Lycoming IO-360-L2A, 180 hp</td></tr>
+            <tr><th scope="row">Propeller</th><td>76 in, two-blade, fixed pitch</td></tr>
+          </table>
+        </div>
+      </div>
+      <p class="small muted mt-2">This is a study aid, drawn from published dimensions and not from factory drawings. Fuselage contours, window shapes, and small fittings are approximations. Not affiliated with Textron Aviation.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-brand">Clear Cut CFI</p>
+        <p class="small" style="max-width:26rem">Online CFI checkride preparation. Clear, structured, and built around the Flight Instructor ACS — so you can stop guessing and start teaching.</p>
+      </div>
+      <div>
+        <h4>Courses</h4>
+        <ul>
+          <li><a href="/courses/#foi">Fundamentals of Instruction</a></li>
+          <li><a href="/courses/#every-cfi">The Things Every CFI Should Know</a></li>
+          <li><a href="/courses/#complete">The Complete CFI Package</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Free Resources</h4>
+        <ul>
+          <li><a href="/quizzes/foi-task-a.html">FOI Quiz: Task A</a></li>
+          <li><a href="/quizzes/foi-task-b.html">FOI Quiz: Task B</a></li>
+          <li><a href="/quizzes/foi-task-c.html">FOI Quiz: Task C</a></li>
+          <li><a href="/quizzes/foi-task-d.html">FOI Quiz: Task D</a></li>
+          <li><a href="/quizzes/foi-task-e.html">FOI Quiz: Task E</a></li>
+          <li><a href="/quizzes/foi-task-f.html">FOI Quiz: Task F</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Read</h4>
+        <ul>
+          <li><a href="/blog/pass-cfi-checkride-first-attempt/">Pass the CFI Checkride</a></li>
+          <li><a href="/blog/fundamentals-of-instruction-foi-study-guide/">FOI Study Guide</a></li>
+          <li><a href="/blog/cfi-lesson-plans-guide/">CFI Lesson Plans Guide</a></li>
+          <li><a href="/blog/cfi-oral-exam-questions/">CFI Oral Exam Questions</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span class="js-year">2026</span> Clear Cut CFI. All rights reserved.</span>
+      <span><a href="/privacy/">Privacy</a> · Not affiliated with the FAA. Always fly the current ACS.</span>
+    </div>
+  </div>
+</footer>
+
+<script type="module">
+  import { createViewer } from "/js/cessna172s.js";
+
+  const el = document.getElementById("viewer");
+  let viewer;
+  try {
+    viewer = createViewer(el);
+    window.c172 = viewer;
+  } catch (err) {
+    console.error(err);
+    el.innerHTML = '<div class="fallback"><p>Your browser could not start WebGL, so the 3D model cannot be shown here. Try a current version of Chrome, Firefox, Safari, or Edge.</p></div>';
+  }
+
+  if (viewer) {
+    const group = (root, attr, fn) => {
+      root.querySelectorAll("button").forEach((b) => {
+        b.addEventListener("click", () => {
+          root.querySelectorAll("button").forEach((o) => o.setAttribute("aria-pressed", String(o === b)));
+          fn(b.dataset[attr]);
+        });
+      });
+    };
+    group(document.getElementById("ctl-view"), "view", (v) => viewer.setView(v));
+    group(document.getElementById("ctl-flaps"), "flaps", (v) => viewer.setFlaps(Number(v)));
+
+    const toggle = (id, fn) => {
+      const b = document.getElementById(id);
+      b.addEventListener("click", () => {
+        const on = b.getAttribute("aria-pressed") !== "true";
+        b.setAttribute("aria-pressed", String(on));
+        fn(on);
+      });
+    };
+    toggle("btn-prop", (on) => viewer.setProp(on));
+    toggle("btn-spin", (on) => viewer.setAutoRotate(on));
+  }
+</script>
+<script src="/js/main.js"></script>
+</body>
+</html>
